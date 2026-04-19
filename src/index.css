@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=Jost:wght@200;300;400;500;600&family=Cormorant+SC:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #0d0b09;
+  --ink-2: #131009;
+  --ink-3: #1a1510;
+  --brass: #b8864e;
+  --brass-light: #d4a96a;
+  --brass-dim: #7a5830;
+  --bone: #f2ead8;
+  --bone-muted: #b8a98e;
+  --bone-dim: #6e6050;
+  --border: rgba(184, 134, 78, 0.18);
+  --border-strong: rgba(184, 134, 78, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+img { display: block; max-width: 100%; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--brass-dim); border-radius: 2px; }

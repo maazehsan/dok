@@ -1,0 +1,154 @@
+﻿.latte {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.latte-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.latte-bg-desktop {
+  display: flex;
+  width: 100%;
+  height: 120%;
+  position: absolute;
+  top: -10%;
+}
+
+.latte-img-col {
+  flex: 1 1 33.333%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.latte-img-col:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.latte-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.65) brightness(0.40);
+  transform: scale(1.02);
+  animation: latteKen 12s ease-in-out infinite alternate;
+}
+
+@keyframes latteKen {
+  from { transform: scale(1.02) translateY(0); }
+  to   { transform: scale(1.05) translateY(-2%); }
+}
+
+.latte-bg-mobile {
+  display: none;
+  width: 100%;
+  height: 120%;
+  position: absolute;
+  top: -10%;
+  overflow: hidden;
+}
+
+.latte-img-mobile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.65) brightness(0.40);
+}
+
+.latte-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,18,8,0.55);
+}
+
+.latte-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.latte-panel {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.latte-headline {
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--bone);
+  margin-bottom: 2rem;
+  margin-top: 1.2rem;
+}
+
+.latte-headline em {
+  font-style: normal;
+  color: var(--brass-light);
+}
+
+.latte-desc {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.95;
+  color: var(--bone-muted);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+.latte-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.latte-feature {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-size: 0.95rem;
+  color: var(--bone-muted);
+  font-weight: 300;
+}
+
+.feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass);
+  flex-shrink: 0;
+}
+
+.latte-btn {
+  align-self: center;
+}
+
+@media (max-width: 900px) {
+  .latte-inner { justify-content: center; padding: 7rem 2rem; }
+  .latte-panel { width: 100%; }
+  .latte-headline { font-size: 3rem; }
+  .latte-bg-desktop { display: none; }
+  .latte-bg-mobile  { display: block; }
+}
